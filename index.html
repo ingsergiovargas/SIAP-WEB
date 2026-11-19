@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>SIAP - Operativo Dragón</title>
+    <title>SIAP</title>
 
     <link rel="stylesheet" href="style.css">
 
@@ -14,74 +14,47 @@
 
 <body>
 
-   <nav>
-
-    <div class="logo">
-    <img src="logo-dragon.webp" lt="Logo SIAP">
-    
-    <div class="logo-text">
-        <h2>SIAP</h2>
-        <span>SISTEMA INTELIGENTE<br>DE ASISTENCIA POLICIAL</span>
-    </div>
-</div>
-
-    <ul>
-        <li><a href="#" class="activo">INICIO</a></li>
-        <li><a href="#">GALERÍA</a></li>
-        <li><a href="#">PROXIMIDAD</a></li>
-        <li><a href="#">OPERATIVOS</a></li>
-        <li><a href="#">PREVENCIÓN</a></li>
-        <li><a href="#">CONTACTO</a></li>
-        <li><a href="#" class="buscar">⌕</a></li>
-    </ul>
+<nav>
+        <div class="logo">
+            <img src="logosiap.jpeg" alt="Logo SIAP">
+        </div>
+        <ul>
+            <li><a href="#" class="activo">INICIO</a></li>
+            <li><a href="#">GALERÍA</a></li>
+            <li><a href="#">IPH</a></li>
+            <li><a href="#">OPERATIVOS</a></li>
+            <li><a href="#">PLANTILLAS</a></li>
+            <li><a href="#">CONTACTO</a></li>
+            <li><a href="#" class="buscar"></a></li>
+        </ul>
     </nav>
-<main>
 
-    <section class="hero">
-<div class="hero-content">
+    <main>
+        <section class="hero">
+            <div class="hero-content">
 
-    <h1>SIAP</h1>
 
-    <h2>OPERATIVO DRAGÓN</h2>
+            </div>
+        </section>
+    </main>
+<section class="accesos-rapidos">
 
-    <p>PREVENCIÓN • PROXIMIDAD • SERVICIO</p>
+    <div class="tarjetas-container">
 
-    <p class="frase">
-        "La tecnología no sustituye la vocación de servicio; la fortalece."
-    </p>
+        <div class="tarjeta-card" id="btn-iph">
+            <div class="card-icon">📄</div>
+            <h3>IPH INTELIGENTE</h3>
+            <p>Generación asistida de informes policiales</p>
+        </div>
 
-    <div class="hero-buttons">
-        <a href="#" class="btn-principal">CONOCER EL OPERATIVO →</a>
-        <a href="#" class="btn-secundario">GALERÍA</a>
+        <div class="tarjeta-card" id="btn-whatsapp">
+            <div class="card-icon">💬</div>
+            <h3>PLANTILLAS WHATSAPP</h3>
+            <p>Mensajes profesionales para tu labor</p>
+        </div>
+
     </div>
 
-</div>
-</section>
-
-<section class="cards">
-
-    <div class="card">
-        <div class="card-icon">🤝</div>
-        <h3>PROXIMIDAD SOCIAL</h3>
-        <p>Acercamiento con la ciudadanía y prevención.</p>
-    </div>
-<div class="card">
-    <div class="card-icon">🛡️</div>
-    <h3>PREVENCIÓN</h3>
-    <p>Acciones preventivas para fortalecer la seguridad.</p>
-</div>
-
-<div class="card">
-    <div class="card-icon">🚓</div>
-    <h3>OPERATIVOS</h3>
-    <p>Coordinación y apoyo durante los operativos.</p>
-</div>
-
-<div class="card">
-    <div class="card-icon">📋</div>
-    <h3>SERVICIO</h3>
-    <p>Atención y apoyo cercano a la ciudadanía.</p>
-</div>
 </section>
 <section class="galeria">
     <div class="galeria-titulo">
@@ -90,6 +63,7 @@
             <p>Conoce algunas de nuestras actividades en campo.</p>
         </div>
 
+              
         <a href="#" class="btn-galeria">VER TODA LA GALERÍA →</a>
     </div>
 
@@ -136,17 +110,16 @@
         </div>
 
     </div>
-
+</section>
 <section class="operativo-dragon">
 
-    <!-- UNA SOLA IMAGEN DE FONDO -->
+    
     <img
         src="IMGF.jpeg"
         alt="Operativo Dragón"
         class="operativo-fondo"
     >
 
-    <!-- TEXTO DIGITAL SOBRE LA IMAGEN -->
     <div class="operativo-overlay">
 
         <div class="operativo-texto">
@@ -157,21 +130,186 @@
 
            
 
-            <a href="#" class="btn-operativo">
-                CONOCER MÁS →
-            </a>
+           <a href="#" class="btn-operativo" id="btn-operativo-videos">
+    CONOCER MÁS →
+</a>
 
+        </div>
+<!-- BOTÓN INTERACTIVO DEL DRAGÓN -->
+<button
+    class="dragon-video-btn"
+    id="btn-dragon-video"
+    aria-label="Reproducir segundo video"
+    title="Ver segundo video">
+    ▶
+</button>
+    </div>
+<!-- VENTANA DE VIDEOS OPERATIVO DRAGÓN -->
+<div class="modal-videos" id="modal-videos">
+
+    <div class="modal-videos-contenido">
+
+        <button class="cerrar-videos" id="cerrar-videos" aria-label="Cerrar">
+            &times;
+        </button>
+
+        <h2>OPERATIVO DRAGÓN</h2>
+        <p>Conoce más sobre nuestras actividades y operaciones.</p>
+
+        <div class="videos-grid">
+
+            <div class="video-item">
+                <h3>VIDEO 1</h3>
+                <video controls preload="metadata">
+                    <source src="videos/video1.mp4" type="video/mp4">
+                    Tu navegador no admite videos.
+                </video>
+            </div>
+
+            
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+</main>
+<!-- =====================================
+     MÓDULO IPH - REGISTRO DE INFORMES
+===================================== -->
+
+<section class="modulo-iph" id="modulo-iph">
+
+    <div class="iph-encabezado">
+        <span>SISTEMA INTELIGENTE DE ASISTENCIA POLICIAL</span>
+        <h2>REGISTRO DE INFORMES IPH</h2>
+        <p>Administración y consulta de informes policiales</p>
+    </div>
+    <!-- INFORMACIÓN SOBRE EL IPH -->
+        <div class="iph-informacion">
+
+            <h3>¿Qué es el IPH?</h3>
+
+            <p>
+                El Informe Policial Homologado (IPH) es el documento
+                oficial mediante el cual los elementos policiales
+                registran los hechos y las actuaciones realizadas
+                durante una intervención policial.
+            </p>
+
+            <h3>¿Para qué fue creado este apartado?</h3>
+
+            <p>
+                Este apartado de SIAP fue desarrollado como una
+                herramienta de asistencia para la redacción de
+                narrativas policiales, con el propósito de agilizar
+                la elaboración del IPH, organizar la información
+                y facilitar la construcción de narrativas claras,
+                coherentes y cronológicas.
+            </p>
+
+            <p>
+                Su finalidad es reducir el tiempo dedicado a la
+                redacción administrativa y facilitar el trabajo
+                del personal policial.
+            </p>
+
+            <p class="iph-nota">
+                SIAP es una herramienta de apoyo. El elemento
+                policial conserva la responsabilidad de verificar
+                la exactitud de la información registrada.
+            </p>
+
+        </div>
+
+    <div class="iph-formulario">
+
+        <h3>Nuevo informe</h3>
+
+        <form id="formulario-iph">
+
+            <div class="campo-iph">
+                <label for="folio">Folio del informe</label>
+                <input
+                    type="text"
+                    id="folio"
+                    placeholder="Ej. IPH-001"
+                    required
+                >
+            </div>
+
+            <div class="campo-iph">
+                <label for="fecha">Fecha</label>
+                <input
+                    type="date"
+                    id="fecha"
+                    required
+                >
+            </div>
+
+            <div class="campo-iph">
+                <label for="tipo">Tipo de intervención</label>
+                <select id="tipo" required>
+                    <option value="">Seleccionar intervención</option>
+                    <option value="Preventiva">Preventiva</option>
+                    <option value="Apoyo ciudadano">Apoyo ciudadano</option>
+                    <option value="Hecho de tránsito">Hecho de tránsito</option>
+                    <option value="Detención">Detención</option>
+                    <option value="Otro">Otro</option>
+                </select>
+            </div>
+
+            <div class="campo-iph">
+                <label for="descripcion">Descripción breve</label>
+                <textarea
+                    id="descripcion"
+                    rows="4"
+                    placeholder="Escribe una descripción de prueba..."
+                    required
+                ></textarea>
+            </div>
+
+            <button type="submit" id="guardar-iph">
+                GUARDAR INFORME
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="iph-registros">
+
+        <h3>Informes registrados</h3>
+
+        <div class="tabla-iph">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Folio</th>
+                        <th>Fecha</th>
+                        <th>Intervención</th>
+                        <th>Descripción</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="lista-informes">
+                    <!-- Los registros aparecerán aquí -->
+                </tbody>
+            </table>
         </div>
 
     </div>
 
 </section>
 
-</main>
+<!-- FIN DEL MÓDULO IPH -->
 <footer class="footer">
 
     <div class="footer-logo">
-        <img src="logo-dragon.webp" alt="Logo SIAP">
+        <img src="logosiap.jpeg" alt="Logo SIAP">
 
         <div>
             <h2>SIAP</h2>
@@ -200,6 +338,7 @@
     </div>
 
 </footer>
+<script src="script.js"></script>
 </body>
 
 </html>
