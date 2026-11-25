@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Panel de administración de usuarios SIAP">
+    <title>SIAP | Administración de usuarios</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <div class="identidad">
+            <img src="../logosiap.jpeg" alt="Logo SIAP">
+            <div>
+                <h1>SIAP</h1>
+                <p>Sistema Inteligente de Asistencia Policial</p>
+            </div>
+        </div>
+
+        <div class="usuario-admin">
+            <span>Panel de administración</span>
+            <a href="../index.html">Volver al inicio</a>
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="bienvenida">
+            <div>
+                <p class="etiqueta">GESTIÓN DEL SISTEMA</p>
+                <h2>Administración de usuarios</h2>
+                <p>
+                    Controla los usuarios, sus roles y su estado
+                    dentro de la plataforma SIAP.
+                </p>
+            </div>
+        </section>
+
+        <section class="resumen">
+            <article class="tarjeta-resumen">
+                <span>Total de usuarios</span>
+                <strong id="totalUsuarios">0</strong>
+            </article>
+
+            <article class="tarjeta-resumen">
+                <span>Usuarios activos</span>
+                <strong id="usuariosActivos">0</strong>
+            </article>
+
+            <article class="tarjeta-resumen">
+                <span>Usuarios inactivos</span>
+                <strong id="usuariosInactivos">0</strong>
+            </article>
+        </section>
+
+        <section class="panel">
+
+            <div class="titulo-panel">
+                <div>
+                    <h2>Registro de usuarios</h2>
+                    <p>Ingresa los datos del personal autorizado.</p>
+                </div>
+            </div>
+
+            <form id="formularioUsuario">
+
+                <input type="hidden" id="usuarioId">
+
+                <div class="campos">
+
+                    <div class="campo">
+                        <label for="nombre">Nombre completo</label>
+                        <input
+                            type="text"
+                            id="nombre"
+                            placeholder="Nombre y apellidos"
+                            required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="numeroEmpleado">Número de empleado</label>
+                        <input
+                            type="text"
+                            id="numeroEmpleado"
+                            placeholder="Número de empleado"
+                            required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="correo">Correo electrónico</label>
+                        <input
+                            type="email"
+                            id="correo"
+                            placeholder="usuario@correo.com"
+                            required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="rol">Rol del usuario</label>
+                        <select id="rol" required>
+                            <option value="">Seleccionar rol</option>
+                            <option value="Administrador">Administrador</option>
+                            <option value="Supervisor">Supervisor</option>
+                            <option value="Oficial">Oficial</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="estado">Estado de la cuenta</label>
+                        <select id="estado" required>
+                            <option value="Activo">Activo</option>
+                            <option value="Inactivo">Inactivo</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="acciones">
+                    <button type="submit" id="btnGuardar">
+                        REGISTRAR USUARIO
+                    </button>
+
+                    <button type="button" id="btnCancelar">
+                        CANCELAR
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="panel">
+
+            <div class="titulo-panel">
+                <div>
+                    <h2>Usuarios registrados</h2>
+                    <p>Consulta y administra las cuentas de SIAP.</p>
+                </div>
+
+                <input
+                    type="search"
+                    id="buscarUsuario"
+                    placeholder="Buscar usuario...">
+            </div>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Número de empleado</th>
+                            <th>Correo</th>
+                            <th>Rol</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaUsuarios">
+                        <tr>
+                            <td colspan="7">
+                                No hay usuarios registrados.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>SIAP © 2026 | Sistema Inteligente de Asistencia Policial</p>
+        <p>Panel de administración</p>
+    </footer>
+
+    <script src="app.js"></script>
+
+</body>
+</html>

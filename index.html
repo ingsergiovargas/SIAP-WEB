@@ -15,19 +15,100 @@
 <body>
 
 <nav>
-        <div class="logo">
-            <img src="logosiap.jpeg" alt="Logo SIAP">
-        </div>
-        <ul>
+    <div class="logo">
+        <img src="logosiap.jpeg" alt="Logo SIAP">
+    </div>
+
+    <button id="btn-acceso" class="btn-acceso">
+        INICIAR SESIÓN
+    </button>
+
+    <ul>
             <li><a href="#" class="activo">INICIO</a></li>
             <li><a href="#">GALERÍA</a></li>
             <li><a href="#">IPH</a></li>
             <li><a href="#">OPERATIVOS</a></li>
-            <li><a href="#">PLANTILLAS</a></li>
+            <li><a href="plantillas.html">PLANTILLAS</a></li>
             <li><a href="#">CONTACTO</a></li>
             <li><a href="#" class="buscar"></a></li>
         </ul>
     </nav>
+<!-- VENTANA DE INICIO DE SESIÓN -->
+<div id="modal-login" class="modal-login">
+
+    <div class="login-contenido">
+
+        <button type="button" id="cerrar-login" class="cerrar-login">
+            &times;
+        </button>
+
+        <h2>ACCESO SIAP</h2>
+        <p>Sistema Inteligente de Asistencia Policial</p>
+
+        <form id="formulario-login">
+
+            <label for="usuario-login">Usuario o correo electrónico</label>
+            <input
+                type="text"
+                id="usuario-login"
+                required
+                placeholder="Ingresa tu usuario"
+            >
+
+            <label for="password-login">Contraseña</label>
+            <input
+                type="password"
+                id="password-login"
+                required
+                placeholder="Ingresa tu contraseña"
+            >
+
+            <button type="submit" class="btn-login">
+                INGRESAR
+            </button>
+
+        </form>
+<div class="registro-enlace">
+    <p>¿No tienes una cuenta?</p>
+    <button type="button" id="abrir-registro">
+        CREAR CUENTA
+    </button>
+</div>
+    </div>
+</div>
+    <!-- VENTANA DE REGISTRO DE USUARIOS -->
+<div id="modal-registro" class="modal-login">
+    <div class="login-contenido">
+        <button type="button" id="cerrar-registro" class="cerrar-login">&times;</button>
+
+        <h2>REGISTRO SIAP</h2>
+        <p>Creación de cuenta de usuario</p>
+
+        <form id="formulario-registro">
+            <label for="nombre-registro">Nombre completo</label>
+            <input type="text" id="nombre-registro"
+                placeholder="Nombre y apellidos" required>
+
+            <label for="empleado-registro">Número de empleado</label>
+            <input type="text" id="empleado-registro"
+                placeholder="Número de empleado" required>
+
+            <label for="correo-registro">Correo electrónico</label>
+            <input type="email" id="correo-registro"
+                placeholder="Correo electrónico" required>
+
+            <label for="password-registro">Contraseña</label>
+            <input type="password" id="password-registro"
+                placeholder="Crea una contraseña" required>
+
+            <label for="confirmar-registro">Confirmar contraseña</label>
+            <input type="password" id="confirmar-registro"
+                placeholder="Repite tu contraseña" required>
+
+            <button type="submit" class="btn-login">CREAR CUENTA</button>
+        </form>
+    </div>
+</div>
 
     <main>
         <section class="hero">
@@ -47,12 +128,11 @@
             <p>Generación asistida de informes policiales</p>
         </div>
 
-        <div class="tarjeta-card" id="btn-whatsapp">
-            <div class="card-icon">💬</div>
-            <h3>PLANTILLAS WHATSAPP</h3>
-            <p>Mensajes profesionales para tu labor</p>
-        </div>
-
+    <div class="tarjeta-card" id="btn-plantillas">
+    <div class="card-icon">💬</div>
+    <h3>PLANTILLAS WHATSAPP</h3>
+    <p>Mensajes profesionales para tu labor</p>
+</div>
     </div>
 
 </section>
@@ -64,49 +144,51 @@
         </div>
 
               
-        <a href="#" class="btn-galeria">VER TODA LA GALERÍA →</a>
+ <a href="galeria.html" class="btn-galeria">
+    VER TODA LA GALERÍA →
+</a>
     </div>
 
     <div class="galeria-grid">
 
         <div class="galeria-item">
-            <img src="FT1.jpg" alt="Operativo policial">
+            <img src="/galearia/FT1.jpg" alt="Operativo policial">
         </div>
 
         <div class="galeria-item">
-            <img src="FT2.jpg" alt="Proximidad policial">
+            <img src="/galearia/FT2.jpg" alt="Proximidad policial">
         </div>
 
         <div class="galeria-item">
-            <img src="FT3.jpg" alt="Operativo Dragón">
+            <img src="/galearia/FT3.jpg" alt="Operativo Dragón">
         </div>
 
         <div class="galeria-item">
-            <img src="FT4.jpg" alt="Elementos policiales">
+            <img src="/galearia/FT4.jpg" alt="Elementos policiales">
         </div>
 
         <div class="galeria-item">
-            <img src="FT5.jpg" alt="Patrullaje">
+            <img src="/galearia/FT5.jpg" alt="Patrullaje">
         </div>
 
         <div class="galeria-item">
-            <img src="FT6.jpg" alt="Operativo nocturno">
+            <img src="/galearia/FT17.jpeg" alt="Operativo nocturno">
         </div>
 
         <div class="galeria-item">
-            <img src="FT7.jpg" alt="Personal policial">
+            <img src="/galearia/FT7.jpg" alt="Personal policial">
         </div>
 
         <div class="galeria-item">
-            <img src="FT8.jpg" alt="Motopatrullas">
+            <img src="/galearia/FT8.jpg" alt="Motopatrullas">
         </div>
 
         <div class="galeria-item">
-            <img src="FT9.jpg" alt="Apoyo ciudadano">
+            <img src="/galearia/FT9.jpg" alt="Apoyo ciudadano">
         </div>
 
         <div class="galeria-item">
-            <img src="FT10.jpg" alt="Patrullas">
+            <img src="/galearia/FT10.jpg" alt="Patrullas">
         </div>
 
     </div>
@@ -175,13 +257,75 @@
 </div>
 </section>
 
-</main>
+
+<!-- MÓDULO DE PLANTILLAS SIAP -->
+<section class="seccion-plantillas" id="plantillas">
+<button type="button" id="btn-regresar-plantillas" class="btn-regresar-plantillas">
+    ← REGRESAR AL INICIO
+</button>
+    <div class="encabezado-plantillas">
+        <span>SISTEMA SIAP</span>
+        <h2>PLANTILLAS PROFESIONALES</h2>
+        <p>Herramientas para facilitar la documentación y comunicación policial.</p>
+    </div>
+
+    <div class="contenedor-plantillas">
+
+        <article class="tarjeta-plantilla">
+            <div class="icono-plantilla">📄</div>
+            <h3>Documentación administrativa</h3>
+            <p>Formatos profesionales para el trabajo policial.</p>
+
+            <details>
+                <summary>VER PLANTILLAS</summary>
+                <ul>
+                    <li>Parte informativo</li>
+                    <li>Informe de novedades</li>
+                    <li>Solicitud de apoyo</li>
+                    <li>Entrega y recepción de servicio</li>
+                    <li>Informe de actividades</li>
+                </ul>
+            </details>
+        </article>
+
+        <article class="tarjeta-plantilla">
+            <div class="icono-plantilla">💬</div>
+            <h3>Plantillas WhatsApp</h3>
+            <p>Mensajes estructurados para comunicación profesional.</p>
+
+            <details>
+                <summary>VER MENSAJES</summary>
+
+                <div class="mensaje-whatsapp">
+                    <h4>Reporte de novedad</h4>
+                    <p>Buen día. Se informa la siguiente novedad: [descripción].</p>
+                </div>
+
+                <div class="mensaje-whatsapp">
+                    <h4>Solicitud de apoyo</h4>
+                    <p>Se solicita atentamente apoyo para [motivo].</p>
+                </div>
+
+                <div class="mensaje-whatsapp">
+                    <h4>Confirmación</h4>
+                    <p>Se confirma la recepción de la información.</p>
+                </div>
+            </details>
+        </article>
+
+    </div>
+
+</section>
+<!-- FIN DEL MÓDULO DE PLANTILLAS -->
+
 <!-- =====================================
      MÓDULO IPH - REGISTRO DE INFORMES
 ===================================== -->
 
 <section class="modulo-iph" id="modulo-iph">
-
+<button type="button" id="btn-regresar-iph" class="btn-regresar-iph">
+    ← REGRESAR AL INICIO
+</button>
     <div class="iph-encabezado">
         <span>SISTEMA INTELIGENTE DE ASISTENCIA POLICIAL</span>
         <h2>REGISTRO DE INFORMES IPH</h2>
@@ -237,7 +381,8 @@
                     id="folio"
                     placeholder="Ej. IPH-001"
                     required
-                >
+                            }
+                                            >
             </div>
 
             <div class="campo-iph">

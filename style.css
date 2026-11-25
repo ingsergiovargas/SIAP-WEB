@@ -13,7 +13,7 @@ nav {
     width: 100%;
     padding: 20px 50px;
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
     border-bottom: 1px solid #c99a2e;
 }
@@ -23,14 +23,20 @@ nav h2 {
     margin: 0;
 }
 
+/* BOTÓN DE ACCESO JUNTO AL LOGO */
+.btn-acceso {
+    margin-left: -50px;
+    flex-shrink: 0;
+}
+
+/* MENÚ DE NAVEGACIÓN */
 nav ul {
     list-style: none;
     display: flex;
     gap: 30px;
-    margin: 0;
+    margin: 0 0 0 auto;
     padding: 0;
 }
-
 nav a {
     color: white;
     text-decoration: none;
@@ -1573,4 +1579,403 @@ body.iph-abierto {
         url("fondo.jpeg") center center / cover fixed no-repeat !important;
 
     min-height: 100vh;
+}
+/* BOTÓN REGRESAR DEL MÓDULO IPH */
+.btn-regresar-iph {
+    display: inline-block;
+    padding: 12px 22px;
+    margin-bottom: 25px;
+    background: #07172e;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-regresar-iph:hover {
+    background: #d4af37;
+    color: #07172e;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.35);
+}
+/* BOTÓN DE ACCESO SIAP */
+.btn-acceso {
+    margin-left: auto;
+    padding: 11px 22px;
+    background: linear-gradient(135deg, #d4af37, #f5df91);
+    color: #071426;
+    border: 1px solid #f5df91;
+    border-radius: 6px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-acceso:hover {
+    background: transparent;
+    color: #f5df91;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+/* =================================
+   VENTANA DE INICIO DE SESIÓN SIAP
+================================= */
+
+.modal-login {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 5, 18, 0.88);
+    backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-login.activo {
+    display: flex;
+}
+
+.login-contenido {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    background: linear-gradient(145deg, #07172e, #020817);
+    border: 1px solid #d4af37;
+    border-radius: 16px;
+    box-shadow: 0 0 35px rgba(212, 175, 55, 0.2);
+    color: white;
+}
+
+.login-contenido h2 {
+    color: #d4af37;
+    text-align: center;
+    letter-spacing: 3px;
+}
+
+.login-contenido p {
+    text-align: center;
+    color: #c5cbd8;
+    margin-bottom: 28px;
+}
+
+.login-contenido label {
+    display: block;
+    margin: 16px 0 8px;
+}
+
+.login-contenido input {
+    width: 100%;
+    padding: 13px;
+    box-sizing: border-box;
+    border: 1px solid #52627b;
+    border-radius: 7px;
+    background: #0c1d35;
+    color: white;
+}
+
+.btn-login {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    background: linear-gradient(90deg, #d4af37, #f7df83);
+    border: none;
+    border-radius: 7px;
+    color: #07172e;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.cerrar-login {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: #d4af37;
+    font-size: 28px;
+    cursor: pointer;
+}
+/* =================================
+   MÓDULO DE PLANTILLAS SIAP
+================================= */
+
+.seccion-plantillas {
+    padding: 90px 6%;
+    background: linear-gradient(135deg, #071426, #102746, #071426);
+    color: #ffffff;
+    text-align: center;
+}
+
+.encabezado-plantillas {
+    max-width: 850px;
+    margin: 0 auto 50px;
+}
+
+.encabezado-plantillas span {
+    color: #d6b45d;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.encabezado-plantillas h2 {
+    color: #d6b45d;
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.encabezado-plantillas p {
+    color: #d5deeb;
+    line-height: 1.7;
+}
+
+.contenedor-plantillas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.tarjeta-plantilla {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(214, 180, 93, 0.5);
+    border-radius: 15px;
+    padding: 35px 25px;
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.tarjeta-plantilla:hover {
+    transform: translateY(-6px);
+    border-color: #d6b45d;
+}
+
+.icono-plantilla {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.tarjeta-plantilla h3 {
+    color: #d6b45d;
+    margin-bottom: 15px;
+}
+
+.tarjeta-plantilla p {
+    color: #d5deeb;
+    line-height: 1.6;
+}
+
+.tarjeta-plantilla details {
+    margin-top: 25px;
+    text-align: left;
+}
+
+.tarjeta-plantilla summary {
+    background: #c5a34e;
+    color: #071426;
+    padding: 13px;
+    border-radius: 7px;
+    cursor: pointer;
+    text-align: center;
+    font-weight: bold;
+}
+
+.tarjeta-plantilla ul {
+    padding: 15px 25px;
+    color: #ffffff;
+    line-height: 2;
+}
+
+.mensaje-whatsapp {
+    background: rgba(255, 255, 255, 0.08);
+    border-left: 3px solid #d6b45d;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 5px;
+}
+
+.mensaje-whatsapp h4 {
+    color: #d6b45d;
+}
+
+@media (max-width: 768px) {
+    .contenedor-plantillas {
+        grid-template-columns: 1fr;
+    }
+
+    .seccion-plantillas {
+        padding: 60px 5%;
+    }
+
+    .encabezado-plantillas h2 {
+        font-size: 25px;
+    }
+}
+/* ACCESO A PLANTILLAS */
+.enlace-plantillas {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+/* =================================
+   MÓDULO PLANTILLAS - PANTALLA INTERNA
+================================= */
+
+.seccion-plantillas {
+    display: none;
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding: 35px 5%;
+    background:
+        linear-gradient(rgba(3, 10, 35, 0.88), rgba(3, 10, 35, 0.94)),
+        url("fondo.jpeg");
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+}
+
+.seccion-plantillas.activo {
+    display: block;
+}
+
+body.plantillas-abierto > * {
+    display: none;
+}
+
+body.plantillas-abierto .seccion-plantillas {
+    display: block;
+}
+
+/* BOTÓN REGRESAR */
+
+.btn-regresar-plantillas {
+    padding: 12px 20px;
+    margin-bottom: 25px;
+    background: transparent;
+    color: #f5d66b;
+    border: 2px solid #d6b45d;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-regresar-plantillas:hover {
+    background: #d6b45d;
+    color: #07132f;
+}
+/* =========================================
+   MODALES SIAP - INICIO DE SESIÓN Y REGISTRO
+========================================= */
+
+.modal-login {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    background: rgba(0, 5, 18, 0.88);
+}
+
+.modal-login.activo {
+    display: flex;
+}
+
+.login-contenido {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 35px;
+    background: linear-gradient(145deg, #07172e, #020817);
+    border: 1px solid #d4af37;
+    border-radius: 16px;
+    box-shadow: 0 0 35px rgba(212, 175, 55, 0.25);
+    color: #fff;
+}
+
+.login-contenido h2 {
+    color: #d4af37;
+    text-align: center;
+    letter-spacing: 3px;
+}
+
+.login-contenido p {
+    margin-bottom: 25px;
+    color: #c5cbd8;
+    text-align: center;
+}
+
+.login-contenido label {
+    display: block;
+    margin: 12px 0 6px;
+    color: #fff;
+    font-weight: bold;
+}
+
+.login-contenido input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    margin-bottom: 12px;
+    border: 1px solid #526389;
+    border-radius: 8px;
+    background: #081f40;
+    color: #fff;
+}
+
+.login-contenido .btn-login {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    border: 0;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #d4af37, #f5df91);
+    color: #071426;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.cerrar-login {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    border: 0;
+    background: transparent;
+    color: #d4af37;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.registro-enlace {
+    margin-top: 20px;
+    text-align: center;
+}
+
+#abrir-registro {
+    padding: 10px 18px;
+    border: 1px solid #d4af37;
+    border-radius: 6px;
+    background: transparent;
+    color: #f5df91;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .login-contenido {
+        padding: 25px 18px;
+    }
 }
