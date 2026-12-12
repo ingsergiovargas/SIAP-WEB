@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     const botonIPH = document.getElementById("btn-iph");
-    const botonGaleria = document.querySelector(".btn-galeria");
+   const botonGaleria = document.querySelector(".btn-galeria");
 const moduloGaleria = document.getElementById("modulo-galeria");
 const botonRegresarGaleria = document.getElementById("btn-regresar-galeria");
 const moduloIPH = document.querySelector(".modulo-iph");
