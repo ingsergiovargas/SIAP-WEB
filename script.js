@@ -400,7 +400,7 @@ document.addEventListener("keydown", function (event) {
 
 
 document.addEventListener("DOMContentLoaded", function () {
-    const API_IA_URL = "https://TU-SERVIDOR.onrender.com/api/iph/generate";
+    const API_IA_URL = "https://siap-iph-api.onrender.com/api/iph/generate";
 
     const botonGenerar = document.getElementById("generar-narrativa-iph");
     const botonCopiar = document.getElementById("copiar-narrativa-iph");
