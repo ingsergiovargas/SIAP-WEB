@@ -1,7 +1,3 @@
-/* ==========================================
-   SIAP - SISTEMA INTELIGENTE DE ASISTENCIA POLICIAL
-   Archivo principal: script.js
-========================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -11,21 +7,15 @@ document.addEventListener("DOMContentLoaded", function () {
     console.log("================================");
 
 
-    // ==========================================
-    // 1. SELECCIÓN DE ELEMENTOS HTML
-    // ==========================================
 
     const botonIPH = document.getElementById("btn-iph");
-    const botonWhatsApp = document.getElementById("btn-whatsapp");
     const botonGaleria = document.querySelector(".btn-galeria");
-    const seccionGaleria = document.querySelector(".galeria");
-    const tituloGaleria = document.querySelector(".galeria-titulo h2");
+const moduloGaleria = document.getElementById("modulo-galeria");
+const botonRegresarGaleria = document.getElementById("btn-regresar-galeria");
 const moduloIPH = document.querySelector(".modulo-iph");
 const botonPlantillas = document.getElementById("btn-plantillas");
 const moduloPlantillas = document.getElementById("plantillas");
-    // ==========================================
-    // 2. MÓDULO IPH INTELIGENTE
-    // ==========================================
+
 if (botonIPH && moduloIPH) {
 
     botonIPH.addEventListener("click", function (event) {
@@ -41,7 +31,7 @@ document.body.classList.add("iph-abierto");
     });
 
 }
-// REGRESAR DEL MÓDULO IPH AL INICIO
+
 const botonRegresarIPH = document.getElementById("btn-regresar-iph");
 
 if (botonRegresarIPH) {
@@ -55,7 +45,7 @@ if (botonRegresarIPH) {
         });
     });
    }
-    // 3. APERTURA DEL MÓDULO PLANTILLAS
+
 if (botonPlantillas && moduloPlantillas) {
     botonPlantillas.addEventListener("click", function (event) {
         event.preventDefault();
@@ -70,7 +60,7 @@ if (botonPlantillas && moduloPlantillas) {
     });
 }
 
-// REGRESAR DEL MÓDULO PLANTILLAS AL INICIO
+
 const botonRegresarPlantillas = document.getElementById("btn-regresar-plantillas");
 
 if (botonRegresarPlantillas && moduloPlantillas) {
@@ -86,65 +76,33 @@ if (botonRegresarPlantillas && moduloPlantillas) {
 }
 
 
-    // ==========================================
-    // 3. PLANTILLAS INTELIGENTES WHATSAPP
-    // ==========================================
-
-   // 3. APERTURA DEL MÓDULO PLANTILLAS
-
-if (botonWhatsApp && moduloPlantillas) {
-
-    botonWhatsApp.addEventListener("click", function (event) {
-
+if (botonGaleria && moduloGaleria) {
+    botonGaleria.addEventListener("click", function (event) {
         event.preventDefault();
 
-        moduloPlantillas.classList.add("activo");
+        moduloGaleria.classList.add("activo");
+        document.body.classList.add("galeria-abierta");
 
-        document.body.classList.add("plantillas-abierto");
-
-        moduloPlantillas.scrollIntoView({
+        moduloGaleria.scrollIntoView({
             behavior: "smooth",
             block: "start"
         });
+    });
+}
 
+if (botonRegresarGaleria && moduloGaleria) {
+    botonRegresarGaleria.addEventListener("click", function () {
+        moduloGaleria.classList.remove("activo");
+        document.body.classList.remove("galeria-abierta");
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
     });
 }
 
 
-    // ==========================================
-    // 4. NAVEGACIÓN A LA GALERÍA
-    // ==========================================
-
-    if (botonGaleria && seccionGaleria) {
-
-        botonGaleria.addEventListener("click", function (event) {
-
-            event.preventDefault();
-
-            seccionGaleria.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
-
-        });
-
-    }
-
-
-    // ==========================================
-    // 5. TÍTULO DE LA GALERÍA
-    // ==========================================
-
-    if (tituloGaleria) {
-
-        tituloGaleria.textContent = "GALERÍA DE ACTIVIDADES SIAP";
-
-    }
-
-
-    // ==========================================
-    // 6. ANIMACIÓN DE DESPLAZAMIENTO
-    // ==========================================
 
     document.querySelectorAll('a[href^="#"]').forEach(function (enlace) {
 
@@ -173,9 +131,6 @@ if (botonWhatsApp && moduloPlantillas) {
 
     });
 
-// ==========================================
-    // 7. VIDEOS DE OPERATIVO DRAGÓN
-    // ==========================================
 
     const botonVideos = document.getElementById("btn-operativo-videos");
     const modalVideos = document.getElementById("modal-videos");
@@ -196,7 +151,6 @@ const fuenteVideo = reproductor.querySelector("source");
     modalVideos.classList.add("activo");
 
 });
-// BOTÓN DEL DRAGÓN: ABRIR SEGUNDO VIDEO
 if (botonDragonVideo) {
 
     botonDragonVideo.addEventListener("click", function () {
@@ -221,8 +175,6 @@ if (botonDragonVideo) {
 }
 
         cerrarVideos.addEventListener("click", cerrarModalVideos);
-
-        // Cerrar al hacer clic fuera del contenido
         modalVideos.addEventListener("click", function (event) {
 
             if (event.target === modalVideos) {
@@ -231,7 +183,6 @@ if (botonDragonVideo) {
 
         });
 
-        // Cerrar con la tecla Escape
         document.addEventListener("keydown", function (event) {
 
             if (event.key === "Escape" && modalVideos.classList.contains("activo")) {
@@ -240,15 +191,6 @@ if (botonDragonVideo) {
 
         });
     }
-// 6.5 GALERÍA COMPLETA
-if (botonGaleria) {
-    botonGaleria.addEventListener("click", function (event) {
-        event.preventDefault();
-        window.location.href = "galeria.html";
-    });
-}    // ==========================================
-    // 7. CONFIRMACIÓN FINAL
-    // ==========================================
 
     console.log("Módulo IPH preparado");
     console.log("Módulo WhatsApp preparado");
@@ -259,45 +201,81 @@ if (botonGaleria) {
 
 });
 
-// ======================================
-// INICIO DE SESIÓN SIAP
-// ======================================
 
 const botonAcceso = document.getElementById("btn-acceso");
 const modalLogin = document.getElementById("modal-login");
 const cerrarLogin = document.getElementById("cerrar-login");
 const formularioLogin = document.getElementById("formulario-login");
 
-// Abrir ventana de inicio de sesión
 if (botonAcceso && modalLogin) {
     botonAcceso.addEventListener("click", function () {
-        modalLogin.classList.add("activo");
+
+        if (sessionStorage.getItem("siapRol") === "Administrador") {
+            sessionStorage.removeItem("siapRol");
+            location.reload();
+        } else {
+            modalLogin.classList.add("activo");
+        }
+
     });
 }
 
-// Cerrar ventana
 if (cerrarLogin && modalLogin) {
     cerrarLogin.addEventListener("click", function () {
         modalLogin.classList.remove("activo");
     });
 }
 
-// Validar formulario
+const menuSIAP = document.querySelector("nav ul");
+
+const enlaceAdministracion = document.createElement("li");
+enlaceAdministracion.innerHTML =
+    '<a href="CRUD/index.html">ADMINISTRACIÓN</a>';
+
+function actualizarAccesoAdmin() {
+    const esAdmin =
+        sessionStorage.getItem("siapRol") === "Administrador";
+
+    if (esAdmin && menuSIAP) {
+        if (!menuSIAP.contains(enlaceAdministracion)) {
+            menuSIAP.appendChild(enlaceAdministracion);
+        }
+        botonAcceso.textContent = "CERRAR SESIÓN";
+    } else {
+        enlaceAdministracion.remove();
+        botonAcceso.textContent = "INICIAR SESIÓN";
+    }
+}
+
 if (formularioLogin) {
     formularioLogin.addEventListener("submit", function (event) {
         event.preventDefault();
 
-        const usuario = document.getElementById("usuario-login").value.trim();
-        const password = document.getElementById("password-login").value;
+        const usuario = document
+            .getElementById("usuario-login").value.trim();
 
-        if (usuario && password) {
-            alert("Formulario validado. SIAP está listo para conectar la autenticación.");
+        const password =
+            document.getElementById("password-login").value;
+
+        if (
+            usuario === "admin@siap.mx" &&
+            password === "SIAP2026"
+        ) {
+            sessionStorage.setItem("siapRol", "Administrador");
+
+            modalLogin.classList.remove("activo");
+            formularioLogin.reset();
+
+            actualizarAccesoAdmin();
+
+            alert("Acceso de administrador autorizado. Bienvenido a SIAP.");
+        } else {
+            alert("Usuario o contraseña incorrectos.");
         }
     });
 }
-// ======================================
-// REGISTRO DE USUARIOS SIAP
-// ======================================
+
+actualizarAccesoAdmin();
 
 const abrirRegistro = document.getElementById("abrir-registro");
 const modalRegistro = document.getElementById("modal-registro");
@@ -324,16 +302,19 @@ if (modalRegistro) {
         }
         });
     }
-// REGISTRO DE USUARIOS SIAP
+
 const formularioRegistro = document.getElementById("formulario-registro");
 
 if (formularioRegistro) {
-    formularioRegistro.addEventListener("submit", function (event) {
+
+    formularioRegistro.addEventListener("submit", function(event) {
+
         event.preventDefault();
 
         const nombre = document.getElementById("nombre-registro").value.trim();
         const empleado = document.getElementById("empleado-registro").value.trim();
         const correo = document.getElementById("correo-registro").value.trim();
+
         const password = document.getElementById("password-registro").value;
         const confirmar = document.getElementById("confirmar-registro").value;
 
@@ -342,10 +323,187 @@ if (formularioRegistro) {
             return;
         }
 
-        alert("Formulario de registro validado correctamente. La conexión de cuentas todavía está pendiente.");
+        
+        let usuarios = JSON.parse(localStorage.getItem("usuariosSIAP")) || [];
+
+        const duplicado = usuarios.some(usuario =>
+            usuario.correo.toLowerCase() === correo.toLowerCase() ||
+            usuario.empleado === empleado
+        );
+
+        if (duplicado) {
+            alert("Este correo o número de empleado ya está registrado.");
+            return;
+        }
+
+        const nuevaSolicitud = {
+            id: Date.now().toString(),
+            nombre: nombre,
+            empleado: empleado,
+            correo: correo,
+            rol: "Oficial",
+            estado: "Pendiente"
+        };
+
+        usuarios.push(nuevaSolicitud);
+
+        localStorage.setItem("usuariosSIAP", JSON.stringify(usuarios));
+
+        alert("Solicitud enviada correctamente. Un supervisor deberá autorizar tu cuenta.");
 
         formularioRegistro.reset();
         modalRegistro.classList.remove("activo");
-        modalLogin.classList.add("activo");
+
     });
+
 }
+
+const visorFotoSIAP = document.getElementById("visor-foto");
+const imagenAmpliadaSIAP = document.getElementById("imagen-ampliada");
+const cerrarVisorSIAP = document.getElementById("cerrar-visor");
+
+const fotografiasSIAP = document.querySelectorAll(
+    ".modulo-galeria .foto-item img"
+);
+
+if (visorFotoSIAP && imagenAmpliadaSIAP && cerrarVisorSIAP) {
+fotografiasSIAP.forEach(function (foto) {
+    foto.style.cursor = "zoom-in";
+
+    foto.addEventListener("click", function () {
+        imagenAmpliadaSIAP.src = foto.src;
+        imagenAmpliadaSIAP.alt = foto.alt;
+        visorFotoSIAP.classList.add("activo");
+        document.body.style.overflow = "hidden";
+    });
+});
+
+cerrarVisorSIAP.addEventListener("click", function () {
+    visorFotoSIAP.classList.remove("activo");
+    document.body.style.overflow = "";
+});
+
+visorFotoSIAP.addEventListener("click", function (event) {
+    if (event.target === visorFotoSIAP) {
+        visorFotoSIAP.classList.remove("activo");
+        document.body.style.overflow = "";
+    }
+});
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+        visorFotoSIAP.classList.remove("activo");
+        document.body.style.overflow = "";
+    }
+});
+}
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const API_IA_URL = "https://TU-SERVIDOR.onrender.com/api/iph/generate";
+
+    const botonGenerar = document.getElementById("generar-narrativa-iph");
+    const botonCopiar = document.getElementById("copiar-narrativa-iph");
+    const salida = document.getElementById("narrativa-iph");
+    const estado = document.getElementById("estado-ia-iph");
+
+    if (!botonGenerar || !salida || !estado) return;
+
+    const obtenerValor = (id) => {
+        const elemento = document.getElementById(id);
+        return elemento ? elemento.value.trim() : "";
+    };
+
+    botonGenerar.addEventListener("click", async function () {
+        const datos = {
+            folio: obtenerValor("folio"),
+            fecha: obtenerValor("fecha"),
+            hora: obtenerValor("hora"),
+            tipo: obtenerValor("tipo"),
+            dependencia: obtenerValor("dependencia"),
+            municipio: obtenerValor("municipio"),
+            lugar: obtenerValor("lugar"),
+            unidad: obtenerValor("unidad"),
+            mando: obtenerValor("mando"),
+            cargo: obtenerValor("cargo"),
+            personal: obtenerValor("personal"),
+            descripcion: obtenerValor("descripcion"),
+            acciones: obtenerValor("acciones"),
+            resultados: obtenerValor("resultados")
+        };
+
+        const obligatorios = [
+            ["fecha", "Fecha"],
+            ["tipo", "Tipo de intervención"],
+            ["municipio", "Municipio"],
+            ["lugar", "Lugar"],
+            ["unidad", "Unidad"],
+            ["personal", "Personal participante"],
+            ["descripcion", "Descripción inicial"],
+            ["acciones", "Acciones realizadas"],
+            ["resultados", "Resultados"]
+        ];
+
+        const faltantes = obligatorios
+            .filter(([campo]) => !datos[campo])
+            .map(([, etiqueta]) => etiqueta);
+
+        if (faltantes.length) {
+            estado.textContent = "Completa los campos obligatorios: " + faltantes.join(", ");
+            return;
+        }
+
+        if (API_IA_URL.includes("TU-SERVIDOR")) {
+            estado.textContent = "Falta configurar la dirección pública del servidor de IA.";
+            return;
+        }
+
+        botonGenerar.disabled = true;
+        botonGenerar.textContent = "GENERANDO NARRATIVA...";
+        estado.textContent = "SIAP está organizando la información. Espera un momento...";
+
+        try {
+            const respuesta = await fetch(API_IA_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(datos)
+            });
+
+            const resultado = await respuesta.json().catch(() => ({}));
+
+            if (!respuesta.ok) {
+                throw new Error(resultado.error || "No fue posible generar la narrativa.");
+            }
+
+            if (!resultado.narrativa) {
+                throw new Error("El servidor respondió sin contenido de narrativa.");
+            }
+
+            salida.value = resultado.narrativa;
+            estado.textContent = "Narrativa generada. Revísala y corrige cualquier dato antes de usarla.";
+            salida.scrollIntoView({ behavior: "smooth", block: "center" });
+        } catch (error) {
+            estado.textContent = "No se pudo conectar con la IA: " + error.message;
+        } finally {
+            botonGenerar.disabled = false;
+            botonGenerar.textContent = "✨ GENERAR NARRATIVA CON IA";
+        }
+    });
+
+    if (botonCopiar) {
+        botonCopiar.addEventListener("click", async function () {
+            if (!salida.value.trim()) {
+                estado.textContent = "Primero genera o escribe una narrativa.";
+                return;
+            }
+            try {
+                await navigator.clipboard.writeText(salida.value);
+                estado.textContent = "Narrativa copiada.";
+            } catch {
+                salida.focus();
+                salida.select();
+                estado.textContent = "Selecciona y copia la narrativa manualmente.";
+            }
+        });
+    }
+});

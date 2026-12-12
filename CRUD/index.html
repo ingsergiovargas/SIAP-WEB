@@ -171,6 +171,48 @@
 
         </section>
 
+        <section class="panel">
+
+            <div class="titulo-panel">
+                <div>
+                    <h2>Administradores SIAP</h2>
+                    <p>Gestión de privilegios administrativos.</p>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="usuarioAdministrador">
+                    Seleccionar usuario autorizado
+                </label>
+
+                <select id="usuarioAdministrador">
+                    <option value="">Seleccionar usuario</option>
+                </select>
+
+                <button type="button" id="btnAgregarAdministrador">
+                    AGREGAR ADMINISTRADOR
+                </button>
+            </div>
+
+            <div class="tabla-contenedor">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>NOMBRE</th>
+                            <th>NÚMERO DE EMPLEADO</th>
+                            <th>CORREO</th>
+                            <th>ACCIONES</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaAdministradores">
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
     </main>
 
     <footer>

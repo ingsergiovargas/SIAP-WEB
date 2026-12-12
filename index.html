@@ -10,6 +10,20 @@
     <link rel="stylesheet" href="style.css">
 
 
+
+    <style>
+      .iph-ai-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+      .iph-ai-form .campo-iph{min-width:0;margin-bottom:16px}
+      .iph-ai-form input,.iph-ai-form select,.iph-ai-form textarea{box-sizing:border-box;width:100%;max-width:100%}
+      .iph-ai-aviso{padding:12px 14px;border-left:4px solid #c49a45;background:rgba(196,154,69,.10);line-height:1.55}
+      .iph-ai-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+      .btn-iph-ia{background:#c49a45;color:#101d35;font-weight:700}
+      .btn-iph-secundario{background:#233858;color:#fff}
+      #estado-ia-iph{font-size:.92rem}
+      .iph-ai-salida{margin-top:20px}
+      @media(max-width:650px){.iph-ai-grid{grid-template-columns:1fr}.iph-ai-actions button{width:100%}}
+    </style>
+
 </head>
 
 <body>
@@ -25,15 +39,16 @@
 
     <ul>
             <li><a href="#" class="activo">INICIO</a></li>
-            <li><a href="#">GALERÍA</a></li>
+            <li><a href="#" id="btn-menu-galeria">GALERÍA</a></li>
             <li><a href="#">IPH</a></li>
             <li><a href="#">OPERATIVOS</a></li>
             <li><a href="plantillas.html">PLANTILLAS</a></li>
+     
             <li><a href="#">CONTACTO</a></li>
             <li><a href="#" class="buscar"></a></li>
         </ul>
     </nav>
-<!-- VENTANA DE INICIO DE SESIÓN -->
+
 <div id="modal-login" class="modal-login">
 
     <div class="login-contenido">
@@ -76,7 +91,7 @@
 </div>
     </div>
 </div>
-    <!-- VENTANA DE REGISTRO DE USUARIOS -->
+    
 <div id="modal-registro" class="modal-login">
     <div class="login-contenido">
         <button type="button" id="cerrar-registro" class="cerrar-login">&times;</button>
@@ -136,6 +151,7 @@
     </div>
 
 </section>
+
 <section class="galeria">
     <div class="galeria-titulo">
         <div>
@@ -144,9 +160,9 @@
         </div>
 
               
- <a href="galeria.html" class="btn-galeria">
+ <button type="button" id="btn-abrir-galeria" class="btn-galeria">
     VER TODA LA GALERÍA →
-</a>
+</button>
     </div>
 
     <div class="galeria-grid">
@@ -193,6 +209,11 @@
 
     </div>
 </section>
+
+<div id="visor-foto" class="visor-foto">
+    <button type="button" id="cerrar-visor" class="cerrar-visor">&times;</button>
+    <img id="imagen-ampliada" src="" alt="Fotografía ampliada">
+</div>
 <section class="operativo-dragon">
 
     
@@ -217,7 +238,7 @@
 </a>
 
         </div>
-<!-- BOTÓN INTERACTIVO DEL DRAGÓN -->
+
 <button
     class="dragon-video-btn"
     id="btn-dragon-video"
@@ -226,7 +247,7 @@
     ▶
 </button>
     </div>
-<!-- VENTANA DE VIDEOS OPERATIVO DRAGÓN -->
+
 <div class="modal-videos" id="modal-videos">
 
     <div class="modal-videos-contenido">
@@ -258,7 +279,7 @@
 </section>
 
 
-<!-- MÓDULO DE PLANTILLAS SIAP -->
+
 <section class="seccion-plantillas" id="plantillas">
 <button type="button" id="btn-regresar-plantillas" class="btn-regresar-plantillas">
     ← REGRESAR AL INICIO
@@ -316,11 +337,7 @@
     </div>
 
 </section>
-<!-- FIN DEL MÓDULO DE PLANTILLAS -->
 
-<!-- =====================================
-     MÓDULO IPH - REGISTRO DE INFORMES
-===================================== -->
 
 <section class="modulo-iph" id="modulo-iph">
 <button type="button" id="btn-regresar-iph" class="btn-regresar-iph">
@@ -372,54 +389,108 @@
 
         <h3>Nuevo informe</h3>
 
-        <form id="formulario-iph">
+        <form id="formulario-iph" class="iph-ai-form">
 
-            <div class="campo-iph">
-                <label for="folio">Folio del informe</label>
-                <input
-                    type="text"
-                    id="folio"
-                    placeholder="Ej. IPH-001"
-                    required
-                            }
-                                            >
+            <div class="iph-ai-grid">
+                <div class="campo-iph">
+                    <label for="folio">Folio del informe</label>
+                    <input type="text" id="folio" placeholder="Ej. IPH-001" required>
+                </div>
+
+                <div class="campo-iph">
+                    <label for="fecha">Fecha del servicio</label>
+                    <input type="date" id="fecha" required>
+                </div>
+
+                <div class="campo-iph">
+                    <label for="hora">Hora aproximada</label>
+                    <input type="time" id="hora">
+                </div>
+
+                <div class="campo-iph">
+                    <label for="tipo">Tipo de intervención</label>
+                    <select id="tipo" required>
+                        <option value="">Seleccionar intervención</option>
+                        <option value="Preventiva">Preventiva</option>
+                        <option value="Apoyo ciudadano">Apoyo ciudadano</option>
+                        <option value="Hecho de tránsito">Hecho de tránsito</option>
+                        <option value="Detención">Detención</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+
+                <div class="campo-iph">
+                    <label for="dependencia">Dependencia / corporación</label>
+                    <input type="text" id="dependencia" placeholder="Nombre de la corporación">
+                </div>
+
+                <div class="campo-iph">
+                    <label for="municipio">Municipio</label>
+                    <input type="text" id="municipio" placeholder="Municipio donde ocurrió" required>
+                </div>
+
+                <div class="campo-iph">
+                    <label for="lugar">Lugar de la intervención</label>
+                    <input type="text" id="lugar" placeholder="Calle, colonia, referencia" required>
+                </div>
+
+                <div class="campo-iph">
+                    <label for="unidad">Unidad participante</label>
+                    <input type="text" id="unidad" placeholder="Número o identificación de unidad" required>
+                </div>
+
+                <div class="campo-iph">
+                    <label for="mando">Mando que informa</label>
+                    <input type="text" id="mando" placeholder="Nombre del mando">
+                </div>
+
+                <div class="campo-iph">
+                    <label for="cargo">Cargo</label>
+                    <input type="text" id="cargo" placeholder="Cargo del mando">
+                </div>
             </div>
 
             <div class="campo-iph">
-                <label for="fecha">Fecha</label>
-                <input
-                    type="date"
-                    id="fecha"
-                    required
-                >
+                <label for="personal">Personal participante</label>
+                <textarea id="personal" rows="2" placeholder="Nombres y, si corresponde, cargos o identificadores del personal..." required></textarea>
             </div>
 
             <div class="campo-iph">
-                <label for="tipo">Tipo de intervención</label>
-                <select id="tipo" required>
-                    <option value="">Seleccionar intervención</option>
-                    <option value="Preventiva">Preventiva</option>
-                    <option value="Apoyo ciudadano">Apoyo ciudadano</option>
-                    <option value="Hecho de tránsito">Hecho de tránsito</option>
-                    <option value="Detención">Detención</option>
-                    <option value="Otro">Otro</option>
-                </select>
+                <label for="descripcion">Descripción inicial de los hechos</label>
+                <textarea id="descripcion" rows="3" placeholder="Describe qué motivó el servicio y cómo se tuvo conocimiento..." required></textarea>
             </div>
 
             <div class="campo-iph">
-                <label for="descripcion">Descripción breve</label>
-                <textarea
-                    id="descripcion"
-                    rows="4"
-                    placeholder="Escribe una descripción de prueba..."
-                    required
-                ></textarea>
+                <label for="acciones">Acciones realizadas (en orden cronológico)</label>
+                <textarea id="acciones" rows="5" placeholder="Escribe las acciones en el orden en que ocurrieron. Incluye únicamente hechos verificados..." required></textarea>
             </div>
 
-            <button type="submit" id="guardar-iph">
-                GUARDAR INFORME
-            </button>
+            <div class="campo-iph">
+                <label for="resultados">Resultados / situación final</label>
+                <textarea id="resultados" rows="3" placeholder="Describe el resultado y el estado final de la intervención..." required></textarea>
+            </div>
 
+            <p class="iph-ai-aviso">
+                La IA solo organiza y redacta los datos proporcionados. Verifica toda la narrativa antes de utilizarla.
+                Para esta demostración utiliza información ficticia; no captures datos personales ni información operativa sensible.
+            </p>
+
+            <div class="iph-ai-actions">
+                <button type="button" id="generar-narrativa-iph" class="btn-iph-ia">
+                    ✨ GENERAR NARRATIVA CON IA
+                </button>
+                <span id="estado-ia-iph" role="status" aria-live="polite"></span>
+            </div>
+
+            <div class="campo-iph iph-ai-salida">
+                <label for="narrativa-iph">Narrativa generada (puedes editarla)</label>
+                <textarea id="narrativa-iph" rows="12" placeholder="Aquí aparecerá la narrativa generada por SIAP..." spellcheck="true"></textarea>
+            </div>
+
+            <div class="iph-ai-actions">
+                <button type="button" id="copiar-narrativa-iph" class="btn-iph-secundario">COPIAR NARRATIVA</button>
+                <button type="submit" id="guardar-iph">GUARDAR INFORME</button>
+            </div>
         </form>
 
     </div>
@@ -441,7 +512,7 @@
                 </thead>
 
                 <tbody id="lista-informes">
-                    <!-- Los registros aparecerán aquí -->
+                    
                 </tbody>
             </table>
         </div>
@@ -449,8 +520,42 @@
     </div>
 
 </section>
+<!-- MÓDULO GALERÍA SIAP -->
+<section class="modulo-galeria" id="modulo-galeria">
 
-<!-- FIN DEL MÓDULO IPH -->
+    <button type="button" id="btn-regresar-galeria" class="btn-regresar-galeria">
+        ← REGRESAR AL INICIO
+    </button>
+
+    <header class="galeria-cabecera">
+        <h2>GALERÍA <span>SIAP</span></h2>
+        <p>Registro visual de actividades y operativos</p>
+    </header>
+
+    <div class="fotos-grid">
+       <div class="foto-item"><img src="galearia/FT1.jpg" alt="Fotografía 1"></div>
+            <div class="foto-item"><img src="galearia/FT2.jpg" alt="Fotografía 2"></div>
+            <div class="foto-item"><img src="galearia/FT3.jpg" alt="Fotografía 3"></div>
+            <div class="foto-item"><img src="galearia/FT4.jpg" alt="Fotografía 4"></div>
+            <div class="foto-item"><img src="galearia/FT5.jpg" alt="Fotografía 5"></div>
+            <div class="foto-item"><img src="galearia/FT6.jpg" alt="Fotografía 6"></div>
+            <div class="foto-item"><img src="galearia/FT7.jpg" alt="Fotografía 7"></div>
+            <div class="foto-item"><img src="galearia/FT8.jpg" alt="Fotografía 8"></div>
+            <div class="foto-item"><img src="galearia/FT9.jpg" alt="Fotografía 9"></div>
+            <div class="foto-item"><img src="galearia/FT10.jpg" alt="Fotografía 10"></div>
+            <div class="foto-item"><img src="galearia/FT11.jpg" alt="Fotografía 11"></div>
+            <div class="foto-item"><img src="galearia/FT12.jpg" alt="Fotografía 12"></div>
+            <div class="foto-item"><img src="galearia/FT13.jpg" alt="Fotografía 13"></div>
+            <div class="foto-item"><img src="galearia/FT14.jpg" alt="Fotografía 14"></div>
+            <div class="foto-item"><img src="galearia/FT15.jpg" alt="Fotografía 15"></div>
+            <div class="foto-item"><img src="galearia/FT16.jpeg" alt="Fotografía 16"></div>
+            <div class="foto-item"><img src="galearia/FT17.jpeg" alt="Fotografía 17"></div>
+            <div class="foto-item"><img src="galearia/FT18.jpg" alt="Fotografía 18"></div>
+            <div class="foto-item"><img src="galearia/FT19.jpg" alt="Fotografía 19"></div>
+            <div class="foto-item"><img src="galearia/FT20.jpg" alt="Fotografía 20"></div>
+</div>
+</section>
+
 <footer class="footer">
 
     <div class="footer-logo">
